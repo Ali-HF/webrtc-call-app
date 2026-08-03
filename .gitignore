@@ -1,0 +1,6 @@
+node_modules/
+.freebuff/
+*.log
+.env
+desktop-v2.db*
+.DS_Store

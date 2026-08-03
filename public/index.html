@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CallApp — P2P Video</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Local bundle of the socket.io client (works on static hosts like GitHub Pages) -->
+  <script src="socket.io.min.js"></script>
+</head>
+<body>
+
+  <!-- LANDING / JOIN SCREEN -->
+  <div id="landing" class="screen">
+    <div class="landing-card">
+      <div id="signalingWarning" class="signaling-warning hidden"></div>
+      <div class="logo">📹 CallApp</div>
+      <p class="subtitle">Peer-to-peer video calls. No signup.</p>
+
+      <div class="input-group">
+        <input type="text" id="roomInput" placeholder="Enter room name" maxlength="30" autocomplete="off">
+        <button id="joinBtn" onclick="joinRoom()">Join Room</button>
+      </div>
+
+      <div class="or">or</div>
+      <button class="btn-secondary" onclick="createRandomRoom()">Create Random Room</button>
+
+      <div id="qr-section" class="qr-section hidden">
+        <p>Scan to join on your phone:</p>
+        <img id="qrImg" alt="QR Code">
+        <div id="networkUrl" class="url-text"></div>
+      </div>
+
+      <div class="tips">
+        <p>💡 <strong>Tip:</strong> Open this page on two devices (or two browser tabs) and enter the same room name.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALL SCREEN -->
+  <div id="callScreen" class="screen hidden">
+
+    <!-- Header -->
+    <div class="call-header">
+      <div class="room-info">
+        <span class="room-badge">● LIVE</span>
+        <span id="roomNameDisplay">Room</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="copyRoomLink()" title="Copy link">🔗</button>
+        <button class="icon-btn" onclick="toggleCollapse()" title="Minimize">⬇</button>
+      </div>
+    </div>
+
+    <!-- Video Grid -->
+    <div id="videoGrid" class="video-grid">
+      <div class="video-tile" id="tile-local">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <div class="tile-label">
+          <span>You</span>
+          <span id="localStatus" class="status-indicator"></span>
+        </div>
+        <div id="localAvatar" class="avatar hidden">👤</div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls" class="controls">
+      <button id="btnMic" class="ctrl-btn" onclick="toggleMic()" title="Toggle microphone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </button>
+
+      <button id="btnCam" class="ctrl-btn" onclick="toggleCam()" title="Toggle camera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+      </button>
+
+      <button id="btnFlip" class="ctrl-btn" onclick="flipCamera()" title="Flip camera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
+
+      <button id="btnScreen" class="ctrl-btn" onclick="toggleScreenShare()" title="Share screen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </button>
+
+      <button class="ctrl-btn hangup" onclick="leaveRoom()" title="End call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
