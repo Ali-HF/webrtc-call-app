@@ -2,6 +2,10 @@
 
 A zero-config, peer-to-peer video calling app using WebRTC. No accounts, no servers storing your video — just direct browser-to-browser encrypted calls. Works on Windows, macOS, Linux, Android (Chrome/Firefox), and iPhone (Safari).
 
+## Prerequisites
+
+- **Node.js** 18+ and **npm**
+
 ## Quick Start
 
 ```bash
